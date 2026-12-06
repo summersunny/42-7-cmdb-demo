@@ -1,0 +1,4 @@
+asset_tag,name,asset_type,u_height,management_ip,status,owner,notes
+DEMO-SRV-001,示例服务器,server,2,,in_stock,运维组,虚构示例资产
+DEMO-SRV-002,示例服务器,server,2,,in_stock,运维组,虚构示例资产
+DEMO-SW-001,示例交换机,switch,1,,in_stock,运维组,虚构示例资产

@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      CMDB-42demo
+    </title>
+    <link rel="stylesheet" href="/static/app.css">
+  </head>
+  <body class="board-mode">
+    <header class="topbar">
+      <nav aria-label="功能导航">
+        <button data-page="boardPage" aria-current="page">
+          机柜工作台
+        </button>
+        <button data-page="assetPage">
+          资产管理
+        </button>
+        <button data-page="roomPage">
+          机房管理
+        </button>
+        <button data-page="importPage">
+          数据导入
+        </button>
+        <button data-page="relationPage">
+          设备关系
+        </button>
+        <button data-page="statsPage">
+          统计概览
+        </button>
+      </nav>
+      <span class="brand">
+        CMDB-42demo
+      </span>
+      <span id="accountName" class="subtle">
+      </span>
+      <button id="logoutButton">
+        退出
+      </button>
+    </header>
+    <div id="errorBanner" role="alert">
+    </div>
+    <main id="boardPage" class="page">
+      <div class="toolbar">
+        <label for="boardRoom">
+          机房
+        </label>
+        <select id="boardRoom">
+        </select>
+        <button id="openRack">
+          机柜维护
+        </button>
+        <button id="openPlacement">
+          上架 / 移动 / 下架
+        </button>
+        <button id="openPending">
+          待上架设备
+        </button>
+        <a id="exportLink" class="push" download="rack.svg">
+          导出所选机柜 SVG
+        </a>
+      </div>
+      <div class="legend">
+        服务器 · 绿色　交换机 · 琥珀色　存储 · 蓝色　其他 · 灰色　｜　点击机柜选择，拖动设备可调整 U 位
+      </div>
+      <div class="board-layout">
+        <div class="left-pane">
+          <div class="register">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    机柜
+                  </th>
+                  <th>
+                    机房
+                  </th>
+                  <th>
+                    设备
+                  </th>
+                  <th>
+                    已用 U
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="registerRows">
+              </tbody>
+            </table>
+          </div>
+          <section class="pending-panel">
+            <div class="pending-head">
+              待上架设备
+              <span id="pendingCount">
+              </span>
+              <small>
+                拖入机柜即可上架；从机柜拖回此区即可下架。
+              </small>
+            </div>
+            <div class="filters">
+              <label>
+                类型
+                <select id="pendingType">
+                  <option value="">
+                    全部
+                  </option>
+                  <option value="server">
+                    服务器
+                  </option>
+                  <option value="switch">
+                    交换机
+                  </option>
+                  <option value="storage">
+                    存储
+                  </option>
+                  <option value="other">
+                    其他
+                  </option>
+                </select>
+              </label>
+              <label>
+                高度
+                <select id="pendingHeight">
+                  <option value="">
+                    全部
+                  </option>
+                  <option value="1">
+                    1U
+                  </option>
+                  <option value="2">
+                    2U
+                  </option>
+                  <option value="4">
+                    4U
+                  </option>
+                  <option value="other">
+                    其他
+                  </option>
+                </select>
+              </label>
+            </div>
+            <div id="pendingItems" class="pending-list">
+            </div>
+          </section>
+        </div>
+        <div id="elevations">
+        </div>
+      </div>
+    </main>
+    <section id="assetPage" class="page" hidden>
+      <div class="panel-grid">
+        <section class="card">
+          <h2>
+            资产清单
+          </h2>
+          <div class="filters">
+            <input id="assetSearch" placeholder="搜索编号、名称或 IP" aria-label="搜索资产">
+            <select id="assetTypeFilter" aria-label="资产类型">
+              <option value="">
+                全部类型
+              </option>
+              <option value="server">
+                服务器
+              </option>
+              <option value="switch">
+                交换机
+              </option>
+              <option value="storage">
+                存储
+              </option>
+              <option value="other">
+                其他
+              </option>
+            </select>
+            <select id="assetStatusFilter" aria-label="资产状态">
+              <option value="">
+                全部状态
+              </option>
+              <option value="in_stock">
+                库存
+              </option>
+              <option value="in_service">
+                在用
+              </option>
+              <option value="maintenance">
+                维修
+              </option>
+              <option value="retired">
+                退役
+              </option>
+            </select>
+            <select id="assetPositionFilter" aria-label="资产位置">
+              <option value="">
+                全部位置
+              </option>
+              <option value="placed">
+                已上架
+              </option>
+              <option value="unplaced">
+                未上架
+              </option>
+            </select>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    编号
+                  </th>
+                  <th>
+                    名称
+                  </th>
+                  <th>
+                    高度
+                  </th>
+                  <th>
+                    位置
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="assetRows">
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <h2>
+            资产维护
+          </h2>
+          <label for="assetPicker">
+            选择现有资产
+          </label>
+          <select id="assetPicker">
+          </select>
+          <small>
+            编辑和删除时先选择资产并载入。上架设备需先下架才能修改高度或删除。
+          </small>
+          <label for="editTag">
+            资产编号
+          </label>
+          <input id="editTag">
+          <label for="editName">
+            名称
+          </label>
+          <input id="editName">
+          <label for="editType">
+            类型
+          </label>
+          <select id="editType">
+            <option value="server">
+              服务器
+            </option>
+            <option value="switch">
+              交换机
+            </option>
+            <option value="storage">
+              存储
+            </option>
+            <option value="other">
+              其他
+            </option>
+          </select>
+          <label for="editHeight">
+            高度 U
+          </label>
+          <input id="editHeight" type="number" min="1" max="42" value="1">
+          <label for="editIP">
+            管理 IPv4（可空）
+          </label>
+          <input id="editIP">
+          <label for="editStatus">
+            状态
+          </label>
+          <select id="editStatus">
+            <option value="in_stock">
+              库存
+            </option>
+            <option value="in_service">
+              在用（须上架）
+            </option>
+            <option value="maintenance">
+              维修
+            </option>
+            <option value="retired">
+              退役
+            </option>
+          </select>
+          <label for="editOwner">
+            负责人（可空）
+          </label>
+          <input id="editOwner">
+          <label for="editNotes">
+            备注（可空）
+          </label>
+          <input id="editNotes">
+          <div>
+            <button id="assetLoad" class="secondary">
+              载入所选资产
+            </button>
+            <button id="assetCreate">
+              新增资产
+            </button>
+            <button id="assetEdit" class="secondary">
+              保存修改
+            </button>
+            <button id="assetDelete" class="danger">
+              删除所选资产
+            </button>
+          </div>
+          <div id="assetResult" class="notice" role="status">
+            填写资料后新增，或载入现有资产。
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="roomPage" class="page" hidden>
+      <section class="card">
+        <h2>
+          机房管理
+        </h2>
+        <label for="roomSelect">
+          机房
+        </label>
+        <select id="roomSelect">
+        </select>
+        <label for="roomCode">
+          机房编号
+        </label>
+        <input id="roomCode" placeholder="例如 ROOM-A">
+        <label for="roomName">
+          机房名称
+        </label>
+        <input id="roomName" placeholder="例如 上海机房">
+        <div>
+          <button id="roomCreate">
+            新增机房
+          </button>
+          <button id="roomEdit" class="secondary">
+            修改机房
+          </button>
+          <button id="roomDelete" class="danger">
+            删除空机房
+          </button>
+          <button id="rackAssign" class="secondary">
+            当前机柜移入此机房
+          </button>
+        </div>
+        <div id="roomResult" class="notice" role="status">
+          选择机房或维护机柜归属。
+        </div>
+      </section>
+    </section>
+    <section id="importPage" class="page" hidden>
+      <section class="card">
+        <h2>
+          导出业务清单
+        </h2>
+        <a href="/api/exports/assets.csv" download="assets.csv">
+          资产 CSV
+        </a>
+        <a href="/api/exports/racks.csv" download="racks.csv">
+          机柜 CSV
+        </a>
+        <a href="/api/exports/relations.csv" download="relations.csv">
+          关系 CSV
+        </a>
+        <p class="subtle">
+          这些业务报表含展示字段，不能作为新增资产导入模板。
+        </p>
+      </section>
+      <section class="card">
+        <h2>
+          导入资产
+        </h2>
+        <small>
+          选择符合导入契约的 UTF-8 CSV，先预检，再确认导入。
+        </small>
+        <label for="file">
+          资产清单 CSV
+        </label>
+        <input id="file" type="file" accept=".csv,text/csv">
+        <div>
+          <button id="preview">
+            预检文件
+          </button>
+          <button id="commit" class="secondary" disabled>
+            确认导入
+          </button>
+        </div>
+        <div id="importResult" class="notice" role="status">
+          等待选择文件。
+        </div>
+      </section>
+    </section>
+    <section id="relationPage" class="page" hidden>
+      <div class="panel-grid">
+        <section class="card">
+          <h2>
+            设备关系
+          </h2>
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  源设备
+                </th>
+                <th>
+                  关系
+                </th>
+                <th>
+                  目标设备
+                </th>
+                <th>
+                  操作
+                </th>
+              </tr>
+            </thead>
+            <tbody id="relationRows">
+            </tbody>
+          </table>
+        </section>
+        <section class="card">
+          <h2>
+            新增关系
+          </h2>
+          <label for="relationSource">
+            源设备
+          </label>
+          <select id="relationSource">
+          </select>
+          <label for="relationType">
+            关系类型
+          </label>
+          <select id="relationType">
+            <option value="connects_to">
+              连接到
+            </option>
+            <option value="depends_on">
+              依赖于
+            </option>
+          </select>
+          <label for="relationTarget">
+            目标设备
+          </label>
+          <select id="relationTarget">
+          </select>
+          <button id="relationCreate" data-write>
+            新增关系
+          </button>
+          <div id="relationResult" class="notice" role="status">
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="statsPage" class="page" hidden>
+      <section class="card">
+        <h2>
+          统计概览
+        </h2>
+        <p id="statsSummary">
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  机房
+                </th>
+                <th>
+                  机柜
+                </th>
+                <th>
+                  已用 U
+                </th>
+                <th>
+                  空闲 U
+                </th>
+                <th>
+                  利用率
+                </th>
+              </tr>
+            </thead>
+            <tbody id="statsRows">
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <dialog id="loginDialog">
+      <form id="loginForm" class="card">
+        <h2>
+          登录 CMDB 平台
+        </h2>
+        <label for="username">
+          用户名
+        </label>
+        <input id="username" autocomplete="username" required>
+        <label for="password">
+          密码
+        </label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="primary">
+          登录
+        </button>
+        <p class="subtle">
+          编辑者：editor / cmdb-editor
+          <br>
+          查看者：viewer / cmdb-viewer
+        </p>
+        <div id="loginResult" class="notice" role="alert">
+        </div>
+      </form>
+    </dialog>
+    <dialog id="rackDialog">
+      <div class="dialog-top">
+        <strong>
+          机柜维护
+        </strong>
+        <button data-close>
+          关闭
+        </button>
+      </div>
+      <section class="card">
+        <h2>
+          机柜管理
+        </h2>
+        <label for="rackSelect">
+          当前机柜
+        </label>
+        <select id="rackSelect">
+        </select>
+        <label for="rackCode">
+          机柜编号
+        </label>
+        <input id="rackCode" placeholder="例如 R-A02" maxlength="32">
+        <div>
+          <button id="rackCreate">
+            新增机柜
+          </button>
+          <button id="rackRename" class="secondary">
+            修改编号
+          </button>
+          <button id="rackDelete" class="danger">
+            删除空机柜
+          </button>
+        </div>
+        <div id="rackResult" class="notice" role="status">
+          选择一个机柜，查看它的 42U 位置。
+        </div>
+      </section>
+    </dialog>
+    <dialog id="placementDialog">
+      <div class="dialog-top">
+        <strong id="placementTitle">
+          设备位置
+        </strong>
+        <button data-close>
+          关闭
+        </button>
+      </div>
+      <section class="card">
+        <h2>
+          上架或移动设备
+        </h2>
+        <small>
+          选择设备和起始 U，保存到当前选中的机柜。
+        </small>
+        <label for="asset">
+          选择设备
+        </label>
+        <select id="asset">
+        </select>
+        <label for="start">
+          起始 U（设备底部）
+        </label>
+        <input id="start" type="number" min="1" max="42" value="1">
+        <div>
+          <button id="place">
+            保存到当前机柜
+          </button>
+          <button id="unplace" class="secondary">
+            下架所选设备
+          </button>
+        </div>
+        <div id="placeResult" class="notice" role="status">
+          U1 在底部，U42 在顶部。
+        </div>
+      </section>
+    </dialog>
+    <dialog id="confirmDialog">
+      <div class="card">
+        <h2>
+          确认操作
+        </h2>
+        <p id="confirmText">
+        </p>
+        <button id="confirmYes" class="danger">
+          确认删除
+        </button>
+        <button data-close>
+          取消
+        </button>
+      </div>
+    </dialog>
+    <div id="operationStatus" role="status">
+    </div>
+    <script defer src="/static/js/state.js">
+    </script>
+    <script defer src="/static/js/common.js">
+    </script>
+    <script defer src="/static/js/inventory.js">
+    </script>
+    <script defer src="/static/js/board.js">
+    </script>
+    <script defer src="/static/js/assets.js">
+    </script>
+    <script defer src="/static/js/rooms.js">
+    </script>
+    <script defer src="/static/js/imports.js">
+    </script>
+    <script defer src="/static/js/placement.js">
+    </script>
+    <script defer src="/static/js/relations.js">
+    </script>
+    <script defer src="/static/js/session.js">
+    </script>
+  </body>
+</html>

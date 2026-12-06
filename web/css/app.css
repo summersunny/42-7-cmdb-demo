@@ -1,0 +1,400 @@
+
+:root{
+  font:13px system-ui,'Microsoft YaHei',sans-serif;
+  color:#263b43;
+  background:#f4f7f7}
+  *{
+    box-sizing:border-box}
+    body{
+      margin:0}
+      button,input,select{
+        font:inherit}
+        button,a{
+          cursor:pointer}
+          button{
+            padding:6px 11px;
+            border:1px solid #cbd9d8;
+            border-radius:4px;
+            background:white;
+            color:#28534e}
+            button:hover{
+              background:#e4f2ef}
+              button:disabled{
+                opacity:.45;
+                cursor:not-allowed}
+                button.primary{
+                  background:#146f62;
+                  color:white;
+                  border-color:#146f62}
+                  button.danger{
+                    color:#994b3f}
+                    button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+                      outline:3px solid #72b6a9;
+                      outline-offset:2px}
+                      input,select{
+                        padding:7px;
+                        border:1px solid #bdcece;
+                        border-radius:4px;
+                        max-width:100%;
+                        background:white;
+                        color:#263b43}
+                        a{
+                          color:#126d61}
+                          .topbar{
+                            display:flex;
+                            align-items:center;
+                            gap:8px;
+                            height:45px;
+                            padding:0 10px;
+                            border-bottom:1px solid #cfdddd;
+                            background:#fff}
+                            .topbar nav{
+                              display:flex;
+                              gap:4px}
+                              .topbar nav button{
+                                border:0;
+                                background:transparent;
+                                padding:8px 12px}
+                                .topbar nav button[aria-current=page]{
+                                  background:#dbeee8;
+                                  color:#075b4e;
+                                  font-weight:700}
+                                  .brand{
+                                    margin-left:auto;
+                                    font-size:17px;
+                                    font-weight:750;
+                                    color:#163d36;
+                                    white-space:nowrap}
+                                    .page{
+                                      padding:12px}
+                                      .page[hidden]{
+                                        display:none!important}
+                                        body.board-mode{
+                                          height:100dvh;
+                                          overflow:hidden;
+                                          display:flex;
+                                          flex-direction:column}
+                                          body.board-mode .topbar{
+                                            flex:none}
+                                            #boardPage{
+                                              flex:1;
+                                              min-height:0;
+                                              display:flex;
+                                              flex-direction:column;
+                                              padding:7px 9px 9px}
+                                              .toolbar{
+                                                display:flex;
+                                                align-items:center;
+                                                gap:7px;
+                                                flex-wrap:wrap;
+                                                margin-bottom:5px}
+                                                .toolbar label{
+                                                  font-size:12px}
+                                                  .toolbar select{
+                                                    padding:5px;
+                                                    width:210px}
+                                                    .toolbar .push{
+                                                      margin-left:auto}
+                                                      .legend{
+                                                        font-size:11px;
+                                                        color:#637d7e;
+                                                        margin:1px 0 6px}
+                                                        .board-layout{
+                                                          display:grid;
+                                                          grid-template-columns:minmax(270px,30%) minmax(0,1fr);
+                                                          gap:10px;
+                                                          flex:1;
+                                                          min-height:0}
+                                                          .left-pane{
+                                                            display:grid;
+                                                            grid-template-rows:minmax(120px,42%) minmax(120px,1fr);
+                                                            gap:8px;
+                                                            min-height:0}
+                                                            .pending-panel.drop-unplace{
+                                                              outline:3px solid #ce7b42;
+                                                              background:#fff1e7}
+                                                              .pending-panel{
+                                                                background:white;
+                                                                border:1px solid #d8e1e2;
+                                                                display:flex;
+                                                                flex-direction:column;
+                                                                min-height:0}
+                                                                .pending-head{
+                                                                  padding:8px;
+                                                                  border-bottom:1px solid #dce6e3;
+                                                                  background:#edf2f1;
+                                                                  font-weight:600}
+                                                                  .pending-head small{
+                                                                    display:block;
+                                                                    font-weight:400;
+                                                                    margin-top:3px;
+                                                                    font-size:11px}
+                                                                    .pending-list{
+                                                                      overflow:auto;
+                                                                      padding:7px;
+                                                                      display:flex;
+                                                                      flex-direction:column;
+                                                                      gap:6px}
+                                                                      .pending-device{
+                                                                        cursor:grab;
+                                                                        touch-action:none;
+                                                                        text-align:left;
+                                                                        padding:8px;
+                                                                        display:flex;
+                                                                        justify-content:space-between;
+                                                                        gap:8px;
+                                                                        border:1px solid #c4d9d2;
+                                                                        background:#f1f8f4}
+                                                                        .pending-device span{
+                                                                          pointer-events:none}
+                                                                          .pending-device small{
+                                                                            display:block;
+                                                                            margin-top:3px}
+                                                                            .pending-device:active{
+                                                                              cursor:grabbing}
+                                                                              .drag-ghost{
+                                                                                position:fixed;
+                                                                                pointer-events:none;
+                                                                                z-index:100;
+                                                                                padding:7px 11px;
+                                                                                background:#164c40;
+                                                                                color:white;
+                                                                                border-radius:5px;
+                                                                                box-shadow:0 3px 12px #0003;
+                                                                                font-size:12px;
+                                                                                max-width:320px}
+                                                                                .register{
+                                                                                  overflow:auto;
+                                                                                  background:white;
+                                                                                  border:1px solid #d8e1e2}
+                                                                                  table{
+                                                                                    width:100%;
+                                                                                    border-collapse:collapse;
+                                                                                    font-size:12px}
+                                                                                    th,td{
+                                                                                      text-align:left;
+                                                                                      padding:9px 7px;
+                                                                                      border-bottom:1px solid #e3eaea;
+                                                                                      border-right:1px solid #e3eaea}
+                                                                                      th{
+                                                                                        background:#edf2f1;
+                                                                                        position:sticky;
+                                                                                        top:0;
+                                                                                        z-index:1}
+                                                                                        tbody tr{
+                                                                                          cursor:pointer}
+                                                                                          tbody tr:hover{
+                                                                                            background:#eef7f3}
+                                                                                            tbody tr.selected{
+                                                                                              background:#dceddf}
+                                                                                              #elevations{
+                                                                                                display:grid;
+                                                                                                grid-template-columns:repeat(4,minmax(0,1fr));
+                                                                                                grid-template-rows:repeat(var(--rows,1),minmax(0,1fr));
+                                                                                                gap:8px;
+                                                                                                min-height:0;
+                                                                                                overflow:hidden}
+                                                                                                .elevation{
+                                                                                                  min-width:0;
+                                                                                                  min-height:0;
+                                                                                                  background:white;
+                                                                                                  border:1px solid #dce4e4;
+                                                                                                  display:flex;
+                                                                                                  flex-direction:column;
+                                                                                                  padding:0 4px 5px}
+                                                                                                  .elevation.selected{
+                                                                                                    border-color:#4d9e8e}
+                                                                                                    .elevation h3{
+                                                                                                      margin:0 -4px 0;
+                                                                                                      padding:6px 8px;
+                                                                                                      background:#eeedeb;
+                                                                                                      font-size:12px;
+                                                                                                      flex:none}
+                                                                                                      .elevation .meta{
+                                                                                                        font-size:10px;
+                                                                                                        color:#627879;
+                                                                                                        padding:4px 1px;
+                                                                                                        flex:none}
+                                                                                                        .rack-body{
+                                                                                                          display:flex;
+                                                                                                          width:82%;
+                                                                                                          margin:0 auto;
+                                                                                                          flex:1;
+                                                                                                          min-height:0}
+                                                                                                          .frame{
+                                                                                                            position:relative;
+                                                                                                            border:2px solid #36505a;
+                                                                                                            flex:1;
+                                                                                                            min-width:0;
+                                                                                                            display:grid;
+                                                                                                            grid-template-rows:repeat(42,minmax(0,1fr));
+                                                                                                            background:#f8fbfa}
+                                                                                                            .u-cell{
+                                                                                                              border-bottom:1px solid #d1dcdb;
+                                                                                                              min-height:0}
+                                                                                                              .u-scale{
+                                                                                                                width:19px;
+                                                                                                                display:grid;
+                                                                                                                grid-template-rows:repeat(42,minmax(0,1fr));
+                                                                                                                font-size:clamp(6px,1vh,10px);
+                                                                                                                text-align:center;
+                                                                                                                line-height:1;
+                                                                                                                color:#3d535a}
+                                                                                                                .u-scale span{
+                                                                                                                  align-self:center}
+                                                                                                                  .equipment{
+                                                                                                                    position:absolute;
+                                                                                                                    left:0;
+                                                                                                                    right:0;
+                                                                                                                    border:1px solid #398d7b;
+                                                                                                                    background:#86cbbb;
+                                                                                                                    cursor:grab;
+                                                                                                                    touch-action:none}
+                                                                                                                    .equipment.switch{
+                                                                                                                      background:#dfbd7e;
+                                                                                                                      border-color:#ad8445}
+                                                                                                                      .equipment.storage{
+                                                                                                                        background:#b0bce0;
+                                                                                                                        border-color:#7c8bc0}
+                                                                                                                        .equipment.other{
+                                                                                                                          background:#b9c9ce;
+                                                                                                                          border-color:#7c99a1}
+                                                                                                                          .equipment svg{
+                                                                                                                            width:100%;
+                                                                                                                            height:100%;
+                                                                                                                            display:block;
+                                                                                                                            pointer-events:none}
+                                                                                                                            .frame .preview{
+                                                                                                                              position:absolute;
+                                                                                                                              left:0;
+                                                                                                                              right:0;
+                                                                                                                              background:#259e6680;
+                                                                                                                              border:2px solid #18774d;
+                                                                                                                              pointer-events:none}
+                                                                                                                              .frame .preview.invalid{
+                                                                                                                                background:#d9555570;
+                                                                                                                                border-color:#ad3535}
+                                                                                                                                .empty{
+                                                                                                                                  padding:20px;
+                                                                                                                                  color:#647f7f}
+                                                                                                                                  #errorBanner{
+                                                                                                                                    background:#fff0ec;
+                                                                                                                                    color:#923c28;
+                                                                                                                                    padding:8px;
+                                                                                                                                    flex:none}
+                                                                                                                                    #errorBanner:empty{
+                                                                                                                                      display:none}
+                                                                                                                                      .panel-grid{
+                                                                                                                                        display:grid;
+                                                                                                                                        grid-template-columns:1fr 1fr;
+                                                                                                                                        gap:16px;
+                                                                                                                                        align-items:start}
+                                                                                                                                        .card{
+                                                                                                                                          background:white;
+                                                                                                                                          border:1px solid #d9e3e3;
+                                                                                                                                          border-radius:7px;
+                                                                                                                                          padding:16px;
+                                                                                                                                          margin-bottom:12px}
+                                                                                                                                          .card h2{
+                                                                                                                                            font-size:17px;
+                                                                                                                                            margin:0 0 12px}
+                                                                                                                                            .card label{
+                                                                                                                                              display:block;
+                                                                                                                                              font-weight:600;
+                                                                                                                                              margin:10px 0 4px}
+                                                                                                                                              .card input,.card select{
+                                                                                                                                                width:100%}
+                                                                                                                                                .card button{
+                                                                                                                                                  margin:9px 3px 0 0}
+                                                                                                                                                  .notice{
+                                                                                                                                                    white-space:pre-wrap;
+                                                                                                                                                    padding:9px;
+                                                                                                                                                    background:#edf6f2;
+                                                                                                                                                    border-radius:4px;
+                                                                                                                                                    margin-top:10px;
+                                                                                                                                                    line-height:1.5}
+                                                                                                                                                    .notice:empty{
+                                                                                                                                                      display:none}
+                                                                                                                                                      small{
+                                                                                                                                                        color:#657e82}
+                                                                                                                                                        dialog{
+                                                                                                                                                          border:1px solid #c7d9d4;
+                                                                                                                                                          border-radius:9px;
+                                                                                                                                                          padding:0;
+                                                                                                                                                          width:480px;
+                                                                                                                                                          max-width:95vw;
+                                                                                                                                                          max-height:92vh;
+                                                                                                                                                          overflow:auto;
+                                                                                                                                                          box-shadow:0 20px 70px #102e3540}
+                                                                                                                                                          dialog::backdrop{
+                                                                                                                                                            background:#16342e55}
+                                                                                                                                                            .dialog-top{
+                                                                                                                                                              display:flex;
+                                                                                                                                                              justify-content:space-between;
+                                                                                                                                                              align-items:center;
+                                                                                                                                                              padding:10px 14px;
+                                                                                                                                                              border-bottom:1px solid #dce6e3;
+                                                                                                                                                              background:#f7faf8}
+                                                                                                                                                              dialog .card{
+                                                                                                                                                                border:0;
+                                                                                                                                                                margin:0}
+                                                                                                                                                                dialog h2{
+                                                                                                                                                                  font-size:16px}
+                                                                                                                                                                  .scroll{
+                                                                                                                                                                    overflow:auto}
+                                                                                                                                                                    .drag-items{
+                                                                                                                                                                      display:flex;
+                                                                                                                                                                      gap:6px;
+                                                                                                                                                                      flex-wrap:wrap}
+                                                                                                                                                                      .drag-chip{
+                                                                                                                                                                        touch-action:none;
+                                                                                                                                                                        cursor:grab;
+                                                                                                                                                                        padding:5px 8px;
+                                                                                                                                                                        border:1px solid #a3c8bb;
+                                                                                                                                                                        border-radius:4px;
+                                                                                                                                                                        background:#e3f2ec}
+                                                                                                                                                                        .subtle{
+                                                                                                                                                                          color:#607b78;
+                                                                                                                                                                          font-size:11px}
+                                                                                                                                                                          #operationStatus{
+                                                                                                                                                                            position:fixed;
+                                                                                                                                                                            bottom:10px;
+                                                                                                                                                                            left:50%;
+                                                                                                                                                                            transform:translateX(-50%);
+                                                                                                                                                                            z-index:10;
+                                                                                                                                                                            background:#164c40;
+                                                                                                                                                                            color:white;
+                                                                                                                                                                            padding:8px 16px;
+                                                                                                                                                                            border-radius:6px;
+                                                                                                                                                                            max-width:90vw;
+                                                                                                                                                                            pointer-events:none}
+                                                                                                                                                                            #operationStatus:empty{
+                                                                                                                                                                              display:none}
+                                                                                                                                                                              @media(max-width:800px){
+                                                                                                                                                                                .board-layout{
+                                                                                                                                                                                  grid-template-columns:210px minmax(0,1fr)}
+                                                                                                                                                                                  .brand{
+                                                                                                                                                                                    font-size:13px}
+                                                                                                                                                                                    .topbar nav button{
+                                                                                                                                                                                      padding:7px}
+                                                                                                                                                                                      .rack-body{
+                                                                                                                                                                                        width:96%}
+                                                                                                                                                                                        .panel-grid{
+                                                                                                                                                                                          grid-template-columns:1fr}
+                                                                                                                                                                                          .toolbar{
+                                                                                                                                                                                            gap:4px}
+                                                                                                                                                                                          }
+                                                                                                                                                                                          .filters{
+                                                                                                                                                                                            display:flex;
+                                                                                                                                                                                            gap:6px;
+                                                                                                                                                                                            flex-wrap:wrap;
+                                                                                                                                                                                            padding:7px}
+                                                                                                                                                                                            .filters input{
+                                                                                                                                                                                              width:180px}
+                                                                                                                                                                                              .filters select{
+                                                                                                                                                                                                width:auto}
+                                                                                                                                                                                                .filters label{
+                                                                                                                                                                                                  display:flex;
+                                                                                                                                                                                                  gap:4px;
+                                                                                                                                                                                                  align-items:center;
+                                                                                                                                                                                                  font-size:12px}
